@@ -1,0 +1,29 @@
+#!/bin/bash
+
+# Updates system repositories and upgrade all packages (including AUR)
+yay -Syu --noconfirm
+
+# Installs main applications via Pacman
+# Note: 'synaptic' and 'gnome-tweaks' are omitted (Omarchy uses Hyprland, not GNOME)
+# Note: 'python-pip' is the Arch package name for Python 3 pip
+sudo pacman -S --needed --noconfirm git curl vim vlc flatpak fastfetch htop gimp nmap python-pip
+
+# Adds the Flathub repository, if it isn't already there
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+# Installs Bazaar via Flatpak
+flatpak install -y flathub io.github.kolunmi.Bazaar
+
+# Installs my favorite browser, Zen (also available via AUR as 'zen-browser-bin')
+flatpak install -y flathub app.zen_browser.zen
+
+# Installs the Zed text editor
+# (Tip: Zed is also in the official Arch repos via 'sudo pacman -S zed')
+curl -f https://zed.dev/install.sh | sh
+
+# Installs the ArtCraft Suite
+# Arch/Omarchy cannot install .deb or .rpm files natively; extract the generic Linux tarball instead
+tar -xzf ./artcraft-launcher-*-linux-x86_64.tar.gz -C ~/.local/share/
+
+# Installs PrusaSlicer (Beta)
+flatpak install -y flathub-beta com.prusa3d.PrusaSlicer
