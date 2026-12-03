@@ -1,5 +1,5 @@
 # linux additions
-A script that installs applications for you using APT and Flatpak (This script also installs it).
+A script that installs applications for you using APT, PACMAN, DNF, etc, and Flatpak (This script also installs Flatpak if you don't have it already).
 Coming soon:
 Multiple versions (basic, normal, AIO (All In One), social media editon),
 the actual thing,
