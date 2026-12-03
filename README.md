@@ -14,4 +14,5 @@ Type: <chmod +x ubuntu_additions_your_version_here.sh>
 Then: <./ubuntu_additions_your_version_here.sh> (the <> is just there to signal what you need to type, same 
 with the your_version_here)
 
+Please note that the AIO version of Fedora additions has gnome-tweaks. The only difference between it and the KDE one is that.
 Now, reboot and enjoy!
